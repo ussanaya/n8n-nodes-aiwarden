@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.tgz
+.DS_Store
+
+# The repo-root .gitignore ignores any `credentials/` dir (secret protection).
+# n8n requires the node's credential source to live in `credentials/`; this file
+# is a TypeScript class definition with NO secrets, so re-include it here.
+!credentials/
+!credentials/**

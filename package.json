@@ -1,0 +1,53 @@
+{
+  "name": "n8n-nodes-aiwarden",
+  "version": "1.0.0",
+  "description": "n8n community node for aiwarden — screen text for AI security threats (prompt injection, jailbreaks, PII, secrets) from any n8n workflow, without invoking an LLM.",
+  "keywords": [
+    "n8n-community-node-package",
+    "aiwarden",
+    "ai-security",
+    "prompt-injection",
+    "guardrail",
+    "llm-security"
+  ],
+  "license": "MIT",
+  "homepage": "https://aiwarden.ai",
+  "author": {
+    "name": "aiwarden",
+    "email": "support@aiwarden.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ussanaya/n8n-nodes-aiwarden.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ussanaya/n8n-nodes-aiwarden/issues"
+  },
+  "engines": {
+    "node": ">=18.10"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && node copy-icons.mjs",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/AiWardenApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/AiWarden/AiWarden.node.js",
+      "dist/nodes/AiWardenChatModel/AiWardenChatModel.node.js",
+      "dist/nodes/AiWardenToolGuard/AiWardenToolGuard.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "*",
+    "typescript": "^5.5.4"
+  }
+}
