@@ -29,11 +29,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install
-        run: npm ci
+        # --ignore-scripts: n8n-workflow is a types-only devDependency here; it
+        # drags native transitive deps (isolated-vm) that fail to compile on the
+        # runner and are never executed by tsc.
+        run: npm ci --ignore-scripts
 
       - name: Build
         run: npm run build
